@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.exemplo
+.analise
+.verificacao
+node_modules
+pacotes
+backups
+testes
+docs
+README.md
+public/uploads/*
+*.log
+*.sql.gz

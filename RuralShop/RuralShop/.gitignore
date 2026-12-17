@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.exemplo
+.verificacao/
+backups/
+pacotes/
+public/uploads/*
+*.log
+*.sql.gz

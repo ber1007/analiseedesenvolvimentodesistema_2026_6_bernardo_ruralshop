@@ -1,0 +1,24 @@
+{
+  "php": {
+    "nome": "PHP",
+    "versao": "8.3.37",
+    "arquivo": "php-8.3.37-nts-Win32-vs16-x64.zip",
+    "tamanho": "32,6 MiB",
+    "url": "https://downloads.php.net/~windows/releases/php-8.3.37-nts-Win32-vs16-x64.zip",
+    "urlAlternativa": "https://downloads.php.net/~windows/releases/archives/php-8.3.37-nts-Win32-vs16-x64.zip",
+    "sha256": "38808a798485e1c0938dfcce7e942131415fc6c7834f83a5a85a4c4edb5539d6",
+    "fonteResumo": "https://downloads.php.net/~windows/releases/releases.json"
+  },
+  "mysql": {
+    "nome": "MySQL",
+    "versao": "8.4.13.1",
+    "arquivo": "mysql-8.4.13.1-winx64.zip",
+    "tamanho": "268,3 MiB",
+    "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-winx64.zip",
+    "urlAlternativa": "https://cdn.mysql.com/archives/mysql-8.4/mysql-8.4.13.1-winx64.zip",
+    "sha256": "b96b13299bd0e74deaf543ae77d7aea5dac57bfae24ae30902d8899912a43382",
+    "md5Oficial": "d05e97a33b1bb0f49d88f09447bc3f9c",
+    "fonteResumo": "https://dev.mysql.com/downloads/mysql/8.4.html?os=3",
+    "origemSha256": "Calculado a partir do ZIP oficial, apos conferir o MD5 publicado pela Oracle."
+  }
+}

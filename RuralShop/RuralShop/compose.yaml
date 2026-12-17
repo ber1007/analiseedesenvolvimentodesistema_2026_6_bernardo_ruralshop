@@ -1,0 +1,70 @@
+name: ruralshop
+
+services:
+  aplicacao:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      banco:
+        condition: service_healthy
+    environment:
+      AMBIENTE: ${AMBIENTE:-desenvolvimento}
+      URL_APLICACAO: ${URL_APLICACAO:-http://localhost:8080}
+      BANCO_HOST: banco
+      BANCO_PORTA: "3306"
+      BANCO_NOME: ${BANCO_NOME:-ruralshop}
+      BANCO_USUARIO: ${BANCO_USUARIO:-ruralshop}
+      BANCO_SENHA: ${BANCO_SENHA:?Defina BANCO_SENHA no arquivo .env}
+      PROXIES_CONFIAVEIS: ""
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - imagens_enviadas:/var/www/html/public/uploads
+    networks:
+      - rede_banco
+      - rede_aplicacao
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/api/saude') === false ? 1 : 0);"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  banco:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${BANCO_NOME:-ruralshop}
+      MYSQL_USER: ${BANCO_USUARIO:-ruralshop}
+      MYSQL_PASSWORD: ${BANCO_SENHA:?Defina BANCO_SENHA no arquivo .env}
+      MYSQL_ROOT_PASSWORD: ${SENHA_RAIZ_BANCO:?Defina SENHA_RAIZ_BANCO no arquivo .env}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--max-connections=150"]
+    volumes:
+      - dados_banco:/var/lib/mysql
+    networks:
+      - rede_banco
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u\"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  dados_banco:
+  imagens_enviadas:
+
+networks:
+  rede_banco:
+    internal: true
+  rede_aplicacao:
