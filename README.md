@@ -1,0 +1,1 @@
+# analiseedesenvolvimentodesistema_2026_6_bernardo_ruralshop
